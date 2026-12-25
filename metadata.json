@@ -1,0 +1,8 @@
+{
+  "name": "LensReview",
+  "description": "Flexible mobile-ready file and application review workspace with drag-and-drop upload, device storage support, AI-powered structured critique, and follow-up chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
