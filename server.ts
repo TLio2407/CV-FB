@@ -31,7 +31,7 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 2403;
 const IS_PROD = process.env.NODE_ENV === 'production';
 const MAX_PDF_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
 const FREE_TIER_SESSION_TOKEN_BUDGET = 120_000;
@@ -335,7 +335,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`CV Reviewer server listening on http://0.0.0.0:${PORT}`);
+    console.log(`CV Reviewer server listening on http://localhost:${PORT}`);
   });
 }
 

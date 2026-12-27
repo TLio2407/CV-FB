@@ -221,22 +221,6 @@ export function ChatPanel({
         {/* Clickable Suggested Follow-Up Chips */}
         {showInlineChips && (
           <div className="pt-2">
-            <p className="text-xs font-medium text-[#475569] mb-2">
-              Suggested questions
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {suggestedQuestions.map((q, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  disabled={isStreaming}
-                  onClick={() => handleChipClick(q)}
-                  className="min-h-[44px] rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-left text-xs font-medium text-[#0F172A] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] hover:text-[#1E3A8A] disabled:opacity-50 transition-colors cursor-pointer"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
           </div>
         )}
       </div>

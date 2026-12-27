@@ -16,7 +16,7 @@ export interface StructuredCvReview {
     why: string;
   }>;
   roleAlignmentNote?: string;
-  suggestedQuestions: string[];
+  // suggestedQuestions: string[];
 }
 
 const INJECTION_PATTERNS: Array<{ id: string; regex: RegExp }> = [
@@ -247,11 +247,11 @@ export function normalizeReviewOutput(raw: unknown): StructuredCvReview {
     .filter((b) => b.after)
     .slice(0, 3);
 
-  const questionsRaw = Array.isArray(obj.suggestedQuestions) ? obj.suggestedQuestions : [];
-  const suggestedQuestions = questionsRaw
-    .map((q) => String(q ?? '').trim())
-    .filter(Boolean)
-    .slice(0, 4);
+  // const questionsRaw = Array.isArray(obj.suggestedQuestions) ? obj.suggestedQuestions : [];
+  // const suggestedQuestions = questionsRaw
+  //   .map((q) => String(q ?? '').trim())
+  //   .filter(Boolean)
+  //   .slice(0, 4);
 
   const roleAlignmentNote =
     typeof obj.roleAlignmentNote === 'string' && obj.roleAlignmentNote.trim()
@@ -264,6 +264,5 @@ export function normalizeReviewOutput(raw: unknown): StructuredCvReview {
     fixes,
     rewrittenBullets,
     roleAlignmentNote,
-    suggestedQuestions,
   };
 }

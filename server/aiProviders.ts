@@ -11,10 +11,17 @@ export interface ProviderStatus {
 }
 
 export function getProviderStatus(): ProviderStatus {
+  const isConfigured = (value: string | undefined): boolean =>
+    Boolean(
+      value &&
+        value.trim() &&
+        !/^(MY_|YOUR_|CHANGE_ME|TODO|PLACEHOLDER)/i.test(value.trim())
+    );
+
   return {
-    gemini: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY'),
-    groq: Boolean(process.env.GROQ_API_KEY),
-    openrouter: Boolean(process.env.OPENROUTER_API_KEY),
+    gemini: isConfigured(process.env.GEMINI_API_KEY),
+    groq: isConfigured(process.env.GROQ_API_KEY),
+    openrouter: isConfigured(process.env.OPENROUTER_API_KEY),
   };
 }
 
@@ -35,8 +42,8 @@ export function estimateTokens(text: string): number {
   return Math.ceil(text.length / 4);
 }
 
-const GEMINI_PRIMARY_MODEL = 'gemini-3.5-flash-lite';
-const GEMINI_FALLBACK_MODEL = 'gemini-helium';
+const GEMINI_PRIMARY_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const GEMINI_FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-helium';
 const REVIEW_TIMEOUT_MS = 30_000;
 const CHAT_TIMEOUT_MS = 35_000;
 

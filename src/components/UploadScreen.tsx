@@ -173,7 +173,13 @@ export function UploadScreen({
             <span>Choose PDF File</span>
           </button>
         </div>
-
+        <div className="flex items-start gap-2.5 rounded-xl bg-[#F1F5F9] px-3.5 py-3 text-xs leading-relaxed text-[#334155]">
+          <ShieldCheck className="h-4 w-4 mt-0.5 shrink-0 text-[#0F172A]" />
+          <p>
+            <strong>Privacy &amp; retention:</strong> Your CV text is kept in temporary server memory for up to{' '}
+            <strong className="tabular-nums">{retentionMinutes} minutes</strong> so follow-up questions stay in context. It is never saved to disk or browser storage, and it is deleted immediately when you click <strong>Start Over</strong> or close this tab.
+          </p>
+        </div>
         {/* Selected File Card */}
         {selectedFile && (
           <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
@@ -279,15 +285,6 @@ export function UploadScreen({
             </>
           )}
         </button>
-
-        {/* Clear Retention Notice */}
-        <div className="flex items-start gap-2.5 rounded-xl bg-[#F1F5F9] px-3.5 py-3 text-xs leading-relaxed text-[#334155]">
-          <ShieldCheck className="h-4 w-4 mt-0.5 shrink-0 text-[#0F172A]" />
-          <p>
-            <strong>Privacy &amp; retention:</strong> Your CV text is kept in temporary server memory for up to{' '}
-            <strong className="tabular-nums">{retentionMinutes} minutes</strong> so follow-up questions stay in context. It is never saved to disk or browser storage, and it is deleted immediately when you click <strong>Start Over</strong> or close this tab.
-          </p>
-        </div>
       </div>
     </div>
   );
